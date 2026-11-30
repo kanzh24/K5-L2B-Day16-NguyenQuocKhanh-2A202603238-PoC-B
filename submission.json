@@ -1,22 +1,22 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "238",
   "track": "B",
   "status": "draft",
   "protocol": {
-    "pool": "",
-    "evaluation_unit": "image_or_clip",
+    "pool": "dhaka-ycv2mbph4b-v1-raw: 969 ảnh Raw_Dataset (gộp train/valid/test của tác giả), liệt kê đủ trong data_manifest.csv kèm SHA-256. Không dùng augmented_dataset. Pipeline tìm kiếm không đọc file nhãn COCO (kể cả nhãn Trippling).",
+    "evaluation_unit": "image",
     "baseline": {
-      "name": "",
+      "name": "CLIP ViT-B/32 (OpenAI) chấm toàn ảnh với prompt \"a motorcycle with three people riding on it\", xếp hạng giảm dần theo cosine similarity, lấy Top-20.",
       "seed": null
     },
     "proposed": {
-      "name": "",
+      "name": "YOLOv8 pretrained COCO, tham số suy luận mặc định của Ultralytics, phát hiện person và motorcycle; gán mỗi person vào motorcycle có chồng lấn lớn nhất; giữ xe có >= 3 person; crop vùng xe kèm người rồi rerank bằng CLIP ViT-B/32 với cùng prompt \"a motorcycle with three people riding on it\"; điểm ảnh = điểm crop cao nhất; lấy Top-20.",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "scenario": ""
+    "split_rule": "Kho pool, K = 20, prompt và tham số của cả hai cách được chốt trước khi chạy và không sửa sau khi xem Top-20. Không có bước huấn luyện và không tinh chỉnh tham số trên pool, nên không tách train/dev/test; nếu cần tinh chỉnh thì phải tách tập dev riêng khỏi pool và ghi lại trong báo cáo. Cả hai cách chạy trên cùng 969 ảnh. Cả hai pipeline đều tất định nên seed = null. group_id trong data_manifest.csv là phiên thu (địa điểm + ngày, 3 phiên). Ảnh chụp liên tiếp cùng một xe được gộp thủ công khi chấm (cột same_vehicle_as trong evidence/blind_sheet.csv), vì metadata của 2/3 phiên không có giờ chụp riêng cho từng ảnh.",
+    "verification_rule": "TRUE khi người chấm nhìn thấy rõ ít nhất 3 người cùng ngồi trên một xe máy hai bánh có động cơ, tính cả người lái. Trẻ em ngồi trước hoặc giữa được tính nếu nhìn thấy rõ đầu và thân. FALSE khi: (a) người thứ 3 là người đi bộ hoặc người trên xe khác chỉ chồng hình 2D lên xe; (b) ảnh mờ, bị che hoặc xe quá nhỏ nên không đếm chắc được 3 người; (c) phương tiện là xe 3 bánh, rickshaw, auto/CNG hoặc xe đạp; (d) xe chỉ có 1-2 người. Ca lấp lửng mà hai người kiểm hội ý vẫn không chắc thì ghi false và đưa vào phân tích lỗi. Chấm mù: ảnh duy nhất của cả hai danh sách được gộp, xáo trộn với seed 238 và chỉ hiện sample_id (scripts/blind_review.py), nên mỗi ảnh chỉ chấm một lần và người chấm không biết ảnh thuộc cách nào.",
+    "k": 20,
+    "scenario": "Xe máy hai bánh chở từ 3 người trở lên (triple riding) trong ảnh giao thông đô thị Dhaka."
   }
 }

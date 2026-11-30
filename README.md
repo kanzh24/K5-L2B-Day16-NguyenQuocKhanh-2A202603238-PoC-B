@@ -86,7 +86,31 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+**Nguồn.** *Traffic Rule Violation Detection Dataset in Dhaka Urban Traffic Environment*, Mendeley Data, phiên bản 1, DOI [10.17632/ycv2mbph4b.1](https://data.mendeley.com/datasets/ycv2mbph4b/1), công bố 22/09/2026. Tác giả: Ashesh Bar, Manobendra Biswas, Abir Hasan, Marufur Rahman Mithu, Faisal Ahmad, Tonmoy Das (University of Dhaka).
+
+**Lý do chọn.** Ảnh chụp giao thông đô thị Dhaka có nhiều xe máy ở cự ly gần, đủ để thấy số người trên xe. Tình huống "chở từ 3 người trở lên" xác minh được bằng mắt trên ảnh tĩnh, nên không vướng giới hạn "ảnh tĩnh không biết xe chạy hay đỗ" của đề. Bộ dữ liệu có sẵn nhãn `Trippling`, nhưng nhóm **không** dùng nhãn này để tìm kiếm. Cả hai cách tìm chỉ nhận ảnh.
+
+**Kho `pool` và cách chia.**
+- Dùng toàn bộ **969 ảnh** trong `Raw_Dataset` (gồm 774 train, 117 valid và 78 test của tác giả, gộp lại). Phân công ban đầu ước khoảng 1.100 ảnh, nhưng đếm thực tế là 969.
+- Bỏ `augmented_dataset` (4.839 ảnh lật, làm mờ, thêm mưa…). Đây là bản sao của ảnh Raw, giữ lại sẽ khiến Top-K trùng lặp.
+- Không huấn luyện mô hình nên không cần tập train/test. Mọi mẫu có `role=pool`.
+- `group_id` trong manifest là phiên thu (địa điểm + ngày), gồm 3 phiên: `dhaka-university-area_2026-07-03` (425 ảnh), `shahid-minar_2026-04-09` (300 ảnh), `vc-square-du_2026-04-15` (244 ảnh). Thông tin lấy từ `dataset_metadata.csv` của tác giả.
+- **Ảnh trùng xe.** Nhóm đã thử tách nhỏ phiên thu thành các chuỗi ảnh chụp liên tiếp, nhưng không làm được:
+  - Chỉ phiên Shahid Minar có giờ chụp riêng cho từng ảnh. Hai phiên còn lại dùng chung một giờ cho mọi ảnh (15:30:00 cho cả 425 ảnh, 17:52:10 cho cả 244 ảnh).
+  - Gom theo perceptual hash (dHash 256 bit) cũng không được, vì camera đặt cố định nên nền đường chiếm gần hết ảnh. Ví dụ hai cặp cùng khoảng cách d=61: cặp `Image0358`/`Image0359` là cùng một xe chở ba người, còn cặp `Image0051`/`Image0052` là hai xe khác nhau.
+  - Vì vậy ảnh trùng xe được gộp thủ công khi chấm Top-K (`same_vehicle_as` trong `evidence/blind_sheet.csv`). Script tự đánh dấu các ảnh có số thứ tự liền kề để người chấm xem. Báo cáo ghi cả precision@20 lẫn số xe độc lập trong các kết quả đúng.
+- `data_manifest.csv` có 969 dòng, mỗi dòng có `checksum` SHA-256 của file ảnh. Ảnh được chép nguyên byte, chỉ đổi tên thành `<sample_id>.jpg`. Tạo lại bằng `python scripts/build_pool_manifest.py "<zip gốc>" <thư mục ảnh>`.
+
+**Quyền sử dụng.**
+- Dữ liệu và nhãn theo giấy phép **CC BY-NC 4.0**, ghi trên trang Mendeley. File nhãn COCO trong zip ghi `CC BY 4.0`, đây là giá trị mặc định khi xuất từ Roboflow. Nhóm theo giấy phép ở trang gốc vì chặt hơn.
+- Bài lab là mục đích phi thương mại, có ghi nguồn, nên `rights_status=allowed`, `approved_use=lab`, `share_allowed=yes`. Được chia sẻ lại cho người chấm, kèm ghi nguồn và điều kiện phi thương mại.
+- Minh kiểm quyền ngày 30/11/2026.
+- Mô hình dùng: CLIP ViT-B/32 (OpenAI, MIT) và YOLO pretrained COCO (Ultralytics, AGPL-3.0). Chỉ dùng để suy luận trong lab, không phân phối lại.
+
+**Giới hạn.**
+- Ảnh có người thật và biển số xe nơi công cộng. Nhóm chỉ dùng trong lab và không trích xuất danh tính.
+- Chỉ có 3 địa điểm, chụp buổi chiều (15:30–18:15), ảnh đã resize về 512×512. Kết quả có thể không đúng với ban đêm, mưa hoặc thành phố khác.
+- Nhãn `Trippling` chiếm khoảng 40–50% số ảnh, nên trong kho này tình huống không thật sự hiếm. Precision@20 của baseline vì vậy đã khá cao sẵn.
 
 ### Cài đặt và chạy lại
 

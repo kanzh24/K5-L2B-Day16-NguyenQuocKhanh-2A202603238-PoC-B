@@ -1,0 +1,6 @@
+# Dữ liệu gốc và file nén nặng, không đẩy lên GitHub
+*.zip
+
+# Python
+__pycache__/
+*.pyc
