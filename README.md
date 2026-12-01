@@ -118,7 +118,22 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+- **Môi trường & thư viện:** Chạy trên Google Colab (Python 3, GPU NVIDIA Tesla T4). Thư viện cài đặt qua Cell 2 của `triple_riding_retrieval_colab.ipynb`:
+  ```bash
+  pip install -q ultralytics open_clip_torch gdown pillow pandas tqdm
+  ```
+  *(Cell 2 tự động in phiên bản thực tế của `python`, `torch`/CUDA, `ultralytics`, `open_clip`, `pandas`, `pillow` và tên GPU khi chạy.)*
+- **Cấu hình cố định (Cell 3–6):**
+  - Kho ảnh: 969 ảnh Raw từ `data_manifest.csv` (tải từ link ZIP Google Drive qua `gdown`, giải nén vào `/content/pool/<sample_id>.jpg`, bỏ qua `augmented_dataset`, không đọc nhãn COCO).
+  - `K = 20`, prompt chung: `"a motorcycle with three people riding on it"`.
+  - **Baseline:** `open_clip` `ViT-B-32` (`pretrained="openai"`), `batch_size = 64`, tất định (`seed = null`).
+  - **Proposed:** `ultralytics` `YOLO("yolov8s.pt")` (COCO pretrained, tham số suy luận mặc định, `classes=[0, 3]`), gán mỗi `person` vào `motorcycle` có `IoU` lớn nhất, giữ xe có $\ge 3$ `person`, crop vùng bao xe + người rồi rerank bằng `CLIP ViT-B-32` (`pretrained="openai"`), tất định (`seed = null`).
+  - **Chấm mù:** `scripts/blind_review.py` với `SEED = 238`.
+- **Thứ tự chạy lại đầy đủ (Colab):**
+  1. Mở `triple_riding_retrieval_colab.ipynb` trên Google Colab và chọn **Runtime → Change runtime type → T4 GPU**.
+  2. Chạy tuần tự **Cell 2 → Cell 7** để cài thư viện, clone repo, tải & giải nén 969 ảnh khớp `data_manifest.csv`, chạy `baseline` và `proposed`, xuất `evidence/selected.csv`, và chạy `python scripts/blind_review.py make /content/pool` tạo `evidence/blind_sheet.csv` và `evidence/blind_grid.jpg`.
+  3. Sau khi hoàn tất chấm thủ công `evidence/blind_sheet.csv`, chạy **Cell 8** (`python scripts/blind_review.py merge`) để ghép nhãn `verified` vào `evidence/selected.csv` và in `precision@20`.
+- **Bước chạy lại nhanh khi demo:** Chạy lệnh `python scripts/blind_review.py merge` ngay trong thư mục repo để tái tạo `evidence/selected.csv` từ phiếu chấm mù `evidence/blind_sheet.csv` và in trực tiếp `precision@20` (`baseline: 13/20 = 65%`, `proposed: 6/20 = 30%`), số phiên thu và số xe độc lập trong vài giây; hoặc chạy lại Cell 5–7 trên Colab để minh họa trực tiếp luồng suy luận zero-shot.
 
 ### Đối chứng và kết quả
 
