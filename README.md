@@ -114,7 +114,7 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 **Giới hạn.**
 - Ảnh có người thật và biển số xe nơi công cộng. Nhóm chỉ dùng trong lab và không trích xuất danh tính.
 - Chỉ có 3 địa điểm, chụp buổi chiều (15:30–18:15), ảnh đã resize về 512×512. Kết quả có thể không đúng với ban đêm, mưa hoặc thành phố khác.
-- Nhãn `Trippling` chiếm khoảng 40–50% số ảnh, nên trong kho này tình huống không thật sự hiếm. Precision@20 của baseline vì vậy đã khá cao sẵn.
+- Trong kho này tình huống không thật sự hiếm: **408/969 ảnh (42,1%)** có nhãn `Trippling` của tác giả. Con số này chỉ dùng để phân tích sau khi chấm, không dùng trong tìm kiếm. Như vậy bốc ngẫu nhiên 20 ảnh thì kỳ vọng đúng khoảng 8/20. So với mốc này, baseline (13/20 = 65%) tốt hơn ngẫu nhiên, còn proposed (6/20 = 30%) kém hơn ngẫu nhiên. Đây chỉ là mốc gần đúng, vì nhãn `Trippling` không hoàn toàn trùng với `verification_rule` của nhóm. Ví dụ, nhóm chấm `false` cả những xe quá nhỏ không đếm chắc được.
 
 ### Cài đặt và chạy lại
 

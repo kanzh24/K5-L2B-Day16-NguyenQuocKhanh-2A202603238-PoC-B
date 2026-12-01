@@ -11,7 +11,7 @@
       "seed": null
     },
     "proposed": {
-      "name": "YOLOv8 pretrained COCO, tham số suy luận mặc định của Ultralytics, phát hiện person và motorcycle; gán mỗi person vào motorcycle có chồng lấn lớn nhất; giữ xe có >= 3 person; crop vùng xe kèm người rồi rerank bằng CLIP ViT-B/32 với cùng prompt \"a motorcycle with three people riding on it\"; điểm ảnh = điểm crop cao nhất; lấy Top-20.",
+      "name": "YOLOv8s (yolov8s.pt) pretrained COCO, tham số suy luận mặc định của Ultralytics, phát hiện person và motorcycle; gán mỗi person vào motorcycle có chồng lấn lớn nhất; giữ xe có >= 3 person; crop vùng xe kèm người rồi rerank bằng CLIP ViT-B/32 với cùng prompt \"a motorcycle with three people riding on it\"; điểm ảnh = điểm crop cao nhất; lấy Top-20.",
       "seed": null
     },
     "split_rule": "Kho pool, K = 20, prompt và tham số của cả hai cách được chốt trước khi chạy và không sửa sau khi xem Top-20. Không có bước huấn luyện và không tinh chỉnh tham số trên pool, nên không tách train/dev/test; nếu cần tinh chỉnh thì phải tách tập dev riêng khỏi pool và ghi lại trong báo cáo. Cả hai cách chạy trên cùng 969 ảnh. Cả hai pipeline đều tất định nên seed = null. group_id trong data_manifest.csv là phiên thu (địa điểm + ngày, 3 phiên). Ảnh chụp liên tiếp cùng một xe được gộp thủ công khi chấm (cột same_vehicle_as trong evidence/blind_sheet.csv), vì metadata của 2/3 phiên không có giờ chụp riêng cho từng ảnh.",
