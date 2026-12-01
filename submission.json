@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "238",
   "track": "B",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
     "pool": "dhaka-ycv2mbph4b-v1-raw: 969 ảnh Raw_Dataset (gộp train/valid/test của tác giả), liệt kê đủ trong data_manifest.csv kèm SHA-256. Không dùng augmented_dataset. Pipeline tìm kiếm không đọc file nhãn COCO (kể cả nhãn Trippling).",
     "evaluation_unit": "image",
