@@ -108,7 +108,7 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 **Quyền sử dụng.**
 - Dữ liệu và nhãn theo giấy phép **CC BY-NC 4.0**, ghi trên trang Mendeley. File nhãn COCO trong zip ghi `CC BY 4.0`, đây là giá trị mặc định khi xuất từ Roboflow. Nhóm theo giấy phép ở trang gốc vì chặt hơn.
 - Bài lab là mục đích phi thương mại, có ghi nguồn, nên `rights_status=allowed`, `approved_use=lab`, `share_allowed=yes`. Được chia sẻ lại cho người chấm, kèm ghi nguồn và điều kiện phi thương mại.
-- Minh kiểm quyền ngày 30/11/2026.
+- Đoàn Quang Minh kiểm quyền ngày 30/11/2026.
 - Mô hình dùng: CLIP ViT-B/32 (OpenAI, MIT) và YOLO pretrained COCO (Ultralytics, AGPL-3.0). Chỉ dùng để suy luận trong lab, không phân phối lại.
 
 **Giới hạn.**
@@ -158,6 +158,6 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Demo và đóng góp
 
-- **Minh (TV1 — Data & Protocol):** Tải và kiểm quyền 969 ảnh Raw từ Mendeley (`CC BY-NC 4.0`), tạo `data_manifest.csv` kèm SHA-256, chốt `verification_rule` và `submission.json`, viết mục *Dữ liệu và quyền sử dụng*.
-- **Khánh (TV2 — ML / Pipeline):** Dựng và chạy notebook Colab `triple_riding_retrieval_colab.ipynb` cho cả Baseline và Proposed, xuất `evidence/blind_grid.jpg`, `evidence/blind_sheet.csv`, `evidence/selected.csv` và viết mục *Cài đặt và chạy lại*.
-- **Việt (TV3 — Eval & Report):** Đọc tài liệu CLIP & YOLOv8, chấm mù toàn bộ 39 ảnh trong `evidence/blind_grid.jpg`, cập nhật `evidence/blind_sheet.csv` và `evidence/selected.csv`, tính `precision@20`, phân tích ca sai và tổng hợp báo cáo trong `README.md`.
+- **Đoàn Quang Minh - 2A202603228 (TV1 — Data & Protocol):** Tải và kiểm quyền 969 ảnh Raw từ Mendeley (`CC BY-NC 4.0`), tạo `data_manifest.csv` kèm SHA-256, chốt `verification_rule` và `submission.json`, viết mục *Dữ liệu và quyền sử dụng*.
+- **Nguyễn Quốc Khánh - 2A202603238 (TV2 — ML / Pipeline):** Dựng và chạy notebook Colab `triple_riding_retrieval_colab.ipynb` cho cả Baseline và Proposed, xuất `evidence/blind_grid.jpg`, `evidence/blind_sheet.csv`, `evidence/selected.csv` và viết mục *Cài đặt và chạy lại*.
+- **Nguyễn Quốc Việt - 2A202603224 (TV3 — Eval & Report):** Đọc tài liệu CLIP & YOLOv8, chấm mù toàn bộ 39 ảnh trong `evidence/blind_grid.jpg`, cập nhật `evidence/blind_sheet.csv` và `evidence/selected.csv`, tính `precision@20`, phân tích ca sai và tổng hợp báo cáo trong `README.md`.
