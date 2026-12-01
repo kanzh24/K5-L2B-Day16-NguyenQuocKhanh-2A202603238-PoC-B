@@ -1,40 +1,40 @@
 review_no,sample_id,neighbors,verified,same_vehicle_as,note
-1,Image0378,,,,
-2,Image0558,,,,
-3,Image0367,,,,
-4,Image0424,Image0423,,,
-5,Image0862,,,,
-6,Image1073,,,,
-7,Image0423,Image0424,,,
-8,Image0455,,,,
-9,Image0713,,,,
-10,Image0562,,,,
-11,Image0468,,,,
-12,Image0413,,,,
-13,Image0222,,,,
-14,Image0576,,,,
-15,Image0350,,,,
-16,Image0790,,,,
-17,Image0881,,,,
-18,Image0358,Image0357 Image0359,,,
-19,Image0496,,,,
-20,Image0471,,,,
-21,Image0117,,,,
-22,Image0404,,,,
-23,Image1140,,,,
-24,Image0872,,,,
-25,Image0878,,,,
-26,Image0181,,,,
-27,Image0162,,,,
-28,Image0701,,,,
-29,Image0438,,,,
-30,Image0725,,,,
-31,Image0427,,,,
-32,Image0357,Image0358 Image0359,,,
-33,Image0362,,,,
-34,Image0359,Image0358 Image0357,,,
-35,Image1104,,,,
-36,Image0248,,,,
-37,Image0656,,,,
-38,Image0344,,,,
-39,Image0546,,,,
+1,Image0378,,true,,
+2,Image0558,,false,,2 nguoi tren xe
+3,Image0367,,false,,2 nguoi tren xe
+4,Image0424,Image0423,false,,2 xe may moi xe 2 nguoi
+5,Image0862,,true,,
+6,Image1073,,true,,
+7,Image0423,Image0424,false,Image0424,2 xe may moi xe 2 nguoi
+8,Image0455,,false,,1 nguoi tren xe
+9,Image0713,,true,,
+10,Image0562,,false,,2 nguoi tren xe
+11,Image0468,,false,,2 nguoi tren xe
+12,Image0413,,false,,2 nguoi tren xe
+13,Image0222,,false,,"xe qua nho, khong dem chac duoc"
+14,Image0576,,false,,xe nho / 1-2 nguoi
+15,Image0350,,true,,
+16,Image0790,,true,,
+17,Image0881,,true,,
+18,Image0358,Image0357 Image0359,true,,
+19,Image0496,,false,,2 nguoi tren xe
+20,Image0471,,false,,2 nguoi tren xe
+21,Image0117,,false,,xe qua nho / 1-2 nguoi
+22,Image0404,,false,,1 nguoi tren xe
+23,Image1140,,true,,
+24,Image0872,,true,,
+25,Image0878,,true,,
+26,Image0181,,false,,"xe qua nho, khong dem chac duoc"
+27,Image0162,,false,,"xe qua nho, khong dem chac duoc"
+28,Image0701,,true,,
+29,Image0438,,true,,
+30,Image0725,,true,,
+31,Image0427,,false,,2 xe may moi xe 2 nguoi
+32,Image0357,Image0358 Image0359,true,Image0358,cung xe voi Image0358
+33,Image0362,,false,,2 nguoi tren xe
+34,Image0359,Image0358 Image0357,true,Image0358,cung xe voi Image0358
+35,Image1104,,true,,
+36,Image0248,,false,,"xe qua nho, khong dem chac duoc"
+37,Image0656,,true,,
+38,Image0344,,false,,2 nguoi tren xe
+39,Image0546,,false,,1-2 nguoi tren xe

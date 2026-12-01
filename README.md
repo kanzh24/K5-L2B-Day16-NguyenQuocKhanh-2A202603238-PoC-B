@@ -82,7 +82,11 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+- **Phạm vi & tình huống:** Tìm kiếm tình huống hiếm *"xe máy hai bánh chở từ 3 người trở lên (triple riding)"* trong kho ảnh thô chưa gán nhãn (`pool` gồm **969 ảnh** `Raw_Dataset` của bộ dữ liệu giao thông đô thị Dhaka, `K = 20`, đơn vị đánh giá là `image`). Bài toán đòi hỏi nhận diện đồng thời đối tượng (`motorcycle`, `person`), đếm số lượng ($\ge 3$ người) và xác định quan hệ không gian (cùng ngồi trên một xe), nên tìm theo tên lớp đơn lẻ hoặc prompt toàn ảnh dễ bị nhiễu bởi người đi bộ hoặc xe khác xung quanh.
+- **Giả thuyết:** Phương pháp đề xuất (**Proposed:** dùng YOLOv8 pretrained COCO phát hiện `person` và `motorcycle`, gán mỗi `person` vào `motorcycle` có độ chồng lấn lớn nhất, lọc xe có $\ge 3$ người rồi crop vùng xe để rerank bằng CLIP ViT-B/32) sẽ đạt `precision@20` cao hơn **Baseline** (dùng CLIP ViT-B/32 chấm toàn ảnh với prompt `"a motorcycle with three people riding on it"`), vì bước phát hiện và gán không gian giúp loại bỏ nhiễu nền trước khi xếp hạng.
+- **Tài liệu kỹ thuật tham khảo & lý do chọn phương pháp:**
+  1. *Radford et al. (2021) — Learning Transferable Visual Models From Natural Language Supervision (CLIP):* Cho phép truy xuất zero-shot theo mô tả ngôn ngữ tự nhiên nhưng yếu trong các tác vụ đếm số lượng và phân biệt quan hệ không gian chi tiết khi mã hóa toàn khung hình. Do đó, nhóm dùng CLIP toàn ảnh làm Baseline và chỉ dùng CLIP để rerank trên vùng đã crop ở Proposed.
+  2. *Ultralytics YOLOv8 (COCO pretrained):* Cung cấp bounding box cho `person` và `motorcycle` mà không cần huấn luyện lại, làm cơ sở cho quy tắc chồng lấn 2D trước khi rerank.
 
 ### Dữ liệu và quyền sử dụng
 
@@ -118,12 +122,27 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+- **Điều kiện so sánh:** Cả hai phương pháp chạy trên cùng kho `pool` (**969 ảnh** `Raw_Dataset`), cùng `K = 20`, đơn vị đánh giá `image`, chấm mù trên lưới gộp 39 ảnh duy nhất ([evidence/blind_grid.jpg](evidence/blind_grid.jpg)) theo `verification_rule` trong `submission.json`.
+- **Bảng kết quả:**
+
+| Phương pháp | Đúng / K | Precision@20 | Chênh lệch | Bằng chứng |
+| :--- | :---: | :---: | :---: | :--- |
+| **Baseline** (CLIP ViT-B/32 toàn ảnh) | `13/20` | **65.0%** | — | `evidence/selected.csv`, `evidence/blind_sheet.csv` |
+| **Proposed** (YOLOv8 + chồng lấn $\ge 3$ + crop rerank CLIP) | `6/20` | **30.0%** | **-35.0 điểm %** | `evidence/selected.csv`, `evidence/blind_sheet.csv` |
+
+*(Ghi chú trùng xe: Cụm `Image0357`, `Image0358`, `Image0359` là cùng một xe chở 3 người chụp liên tiếp; nếu gộp trùng xe, Baseline có 12 xe độc lập và Proposed có 5 xe độc lập trong các kết quả đúng.)*
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+- **Ca sai tiêu biểu ở Proposed:**
+  1. **Gán nhầm người từ xe khác / người đi bộ (`Image0423`, `Image0424`, `Image0427`, `Image0558`, `Image0367`):** Hai xe máy đi sát nhau (mỗi xe 2 người) hoặc người đi bộ đứng gần khiến bounding box `person` chồng lấn lên `motorcycle` lân cận, làm quy tắc đếm gán nhầm $\ge 3$ người cho 1 xe dù thực tế chỉ có 2 người.
+  2. **Ảnh góc cao, xe quá nhỏ (`Image0117`, `Image0162`, `Image0181`, `Image0222`, `Image0248`):** YOLOv8 vẫn phát hiện được cụm box nhỏ ở xa và crop ra vùng mờ, không đủ rõ để xác minh bằng mắt nên bị chấm `false` theo `verification_rule`.
+- **Nguyên nhân & bước tiếp theo:**
+  - *Nguyên nhân:* Quy tắc gán chỉ dựa vào độ chồng lấn 2D lớn nhất mà chưa lọc kích thước tối thiểu của box `motorcycle` và chưa kiểm tra độ sâu/vị trí tương đối (ví dụ đầu người phải nằm phía trên yên xe).
+  - *Hướng khắc phục:* Thêm ngưỡng kích thước tối thiểu cho `motorcycle` (loại xe quá nhỏ ở góc cao), dùng `IoU` kết hợp khoảng cách tâm theo trục ngang thay vì chỉ lấy chồng lấn lớn nhất, và dùng thêm ngưỡng confidence cao hơn cho detector.
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+- **Minh (TV1 — Data & Protocol):** Tải và kiểm quyền 969 ảnh Raw từ Mendeley (`CC BY-NC 4.0`), tạo `data_manifest.csv` kèm SHA-256, chốt `verification_rule` và `submission.json`, viết mục *Dữ liệu và quyền sử dụng*.
+- **Khánh (TV2 — ML / Pipeline):** Dựng và chạy notebook Colab `triple_riding_retrieval_colab.ipynb` cho cả Baseline và Proposed, xuất `evidence/blind_grid.jpg`, `evidence/blind_sheet.csv`, `evidence/selected.csv` và viết mục *Cài đặt và chạy lại*.
+- **Việt (TV3 — Eval & Report):** Đọc tài liệu CLIP & YOLOv8, chấm mù toàn bộ 39 ảnh trong `evidence/blind_grid.jpg`, cập nhật `evidence/blind_sheet.csv` và `evidence/selected.csv`, tính `precision@20`, phân tích ca sai và tổng hợp báo cáo trong `README.md`.
